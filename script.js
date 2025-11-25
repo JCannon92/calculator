@@ -36,7 +36,12 @@ function getDisplayValue() {
 }
 
 function setDisplayValue(value) {
-    display.textContent = String(value);
+    //if number is greater than 14 digits then display the scientific notation
+    if (value.length <= 14) {
+        display.textContent = value;
+    } else {
+        display.textContent = Number(value).toExponential(6);
+    }
 }
 
 function clearDisplayValue() {
@@ -47,11 +52,19 @@ function getButtonValue(event) {
     return event.target.textContent;
 }
 
+function appendDisplayValue(value) {
+    //only append if display value is not greater than 14 digits to prevent overflow
+    if(getDisplayValue().length < 14) {
+        setDisplayValue(getDisplayValue() + String(value));
+    }
+}
+
 //operation functions
 
 function operate() {
     //first parse the string from the display
     displayString = getDisplayValue();
+    //if string contains an e then it's using scientific notation 
     displayArray = displayString.split(/(\+|−|×|÷)/);
     //initialise parameters
     let firstNum = Number(displayArray[0]);
@@ -66,7 +79,7 @@ function operate() {
 //for each number button add an event listener that gets its value on click
 const numberButtons = document.querySelectorAll('button.number');
 numberButtons.forEach(button => button.addEventListener('click', (event) => {
-    setDisplayValue(getDisplayValue() + getButtonValue(event));
+    appendDisplayValue(getButtonValue(event));
 }));
 
 //for each operator button add an event listener that gets its value on click or operates if one
@@ -75,7 +88,7 @@ const operatorButtons = document.querySelectorAll('button.operator');
 operatorButtons.forEach(button => button.addEventListener('click', (event) => {
     //if an operator already exists in the display, operate first then add to display
     if (getDisplayValue().search(/\+|−|×|÷/) !== -1) operate();
-    setDisplayValue(getDisplayValue() + getButtonValue(event));
+    appendDisplayValue(getButtonValue(event));
 }))
 
 //add event listener to execute the equation when equals is pressed

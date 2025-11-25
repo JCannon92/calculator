@@ -47,15 +47,9 @@ function getButtonValue(event) {
     return event.target.textContent;
 }
 
-//for each operator or number button add an event listerner that gets its value on click
-const normalButtons = document.querySelectorAll('button.number, button.operator');
-normalButtons.forEach(button => button.addEventListener('click', (event) => {
-    setDisplayValue(getDisplayValue() + getButtonValue(event));
-}));
+//operation functions
 
-//add event listener to execute the equation when equals is pressed
-const equalsButton = document.querySelector('button.equals');
-equalsButton.addEventListener('click', () => {
+function operate() {
     //first parse the string from the display
     displayString = getDisplayValue();
     displayArray = displayString.split(/(\+|−|×|÷)/);
@@ -67,7 +61,26 @@ equalsButton.addEventListener('click', () => {
     let answer = equals(firstNum, secondNum, operator);
     //display answer
     setDisplayValue(String(answer));
-})
+}
+
+//for each number button add an event listener that gets its value on click
+const numberButtons = document.querySelectorAll('button.number');
+numberButtons.forEach(button => button.addEventListener('click', (event) => {
+    setDisplayValue(getDisplayValue() + getButtonValue(event));
+}));
+
+//for each operator button add an event listener that gets its value on click or operates if one
+//exists already
+const operatorButtons = document.querySelectorAll('button.operator');
+operatorButtons.forEach(button => button.addEventListener('click', (event) => {
+    //if an operator already exists in the display, operate first then add to display
+    if (getDisplayValue().search(/\+|−|×|÷/) !== -1) operate();
+    setDisplayValue(getDisplayValue() + getButtonValue(event));
+}))
+
+//add event listener to execute the equation when equals is pressed
+const equalsButton = document.querySelector('button.equals');
+equalsButton.addEventListener('click', operate);
 
 //add event listener to AC button to clear display
 const clearButton = document.querySelector('button.clear');

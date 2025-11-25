@@ -31,8 +31,7 @@ function equals(firstNum, secondNum, operator) {
 //display functions
 const display = document.querySelector('.display');
 
-function getDisplayValue() {
-    if (display.textContent === '') return 0; 
+function getDisplayValue() { 
     return String(display.textContent);
 }
 
@@ -70,7 +69,7 @@ equalsButton.addEventListener('click', () => {
     setDisplayValue(String(answer));
 })
 
+//add event listener to AC button to clear display
+const clearButton = document.querySelector('button.clear');
+clearButton.addEventListener('click', () => clearDisplayValue());
 
-let firstNum;
-let secondNum;
-let operator;

@@ -15,27 +15,61 @@ function divide(firstNum, secondNum) {
     return firstNum / secondNum;
 }
 
+function equals(firstNum, secondNum, operator) {
+    switch(operator) {
+        case '+':
+            return add(firstNum, secondNum);
+        case '−':
+            return subtract(firstNum, secondNum);
+        case '×':
+            return multiply(firstNum, secondNum);
+        case '÷':
+            return divide(firstNum, secondNum);
+    }
+}
+
 //display functions
+const display = document.querySelector('.display');
 
 function getDisplayValue() {
-    const display = document.querySelector('.display');
+    if (display.textContent === '') return 0; 
     return String(display.textContent);
 }
 
 function setDisplayValue(value) {
-    const display = document.querySelector('.display');
     display.textContent = String(value);
+}
+
+function clearDisplayValue() {
+    display.textContent = '';
 }
 
 function getButtonValue(event) {
     return event.target.textContent;
 }
 
-//for each number button add an event listerner that gets its value on click
-const numberButtons = document.querySelectorAll('button.number');
-numberButtons.forEach(button => button.addEventListener('click', (event) => {
+//for each operator or number button add an event listerner that gets its value on click
+const normalButtons = document.querySelectorAll('button.number, button.operator');
+normalButtons.forEach(button => button.addEventListener('click', (event) => {
     setDisplayValue(getDisplayValue() + getButtonValue(event));
 }));
+
+//add event listener to execute the equation when equals is pressed
+const equalsButton = document.querySelector('button.equals');
+equalsButton.addEventListener('click', () => {
+    //first parse the string from the display
+    displayString = getDisplayValue();
+    displayArray = displayString.split(/(\+|−|×|÷)/);
+    //initialise parameters
+    let firstNum = Number(displayArray[0]);
+    let operator = displayArray[1];
+    let secondNum = Number(displayArray[2]);
+    //run operation
+    let answer = equals(firstNum, secondNum, operator);
+    //display answer
+    setDisplayValue(String(answer));
+})
+
 
 let firstNum;
 let secondNum;
